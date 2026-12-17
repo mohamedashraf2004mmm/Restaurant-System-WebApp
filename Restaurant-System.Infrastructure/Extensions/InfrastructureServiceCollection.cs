@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Restaurant_System.Infrastructure.Persistance;
 using System;
 using System.Collections.Generic;
@@ -10,9 +12,13 @@ namespace Restaurant_System.Infrastructure.Extensions
 {
     public static class InfrastructureServiceCollection
     {
-        public static void AddInfraStructrueServices(this IServiceCollection services)
+        public static void AddInfraStructrueServices(this IServiceCollection services , IConfiguration configuration) 
         {
-            services.AddDbContext<RestaurantDbContext>();
+            var connectionString = configuration.GetConnectionString("RestauranDbConnection");
+            services.AddDbContext<RestaurantDbContext>(opt =>
+            {
+                opt.UseSqlServer(connectionString);
+            });
         }
     }
 }

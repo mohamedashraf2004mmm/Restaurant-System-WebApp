@@ -18,7 +18,7 @@ namespace Restaurant_System
 
             builder.Services.AddScoped<IWeatherForecastService , WeatherForecastService>();
 
-            builder.Services.AddInfraStructrueServices();
+            builder.Services.AddInfraStructrueServices(builder.Configuration);
 
             var app = builder.Build();
 

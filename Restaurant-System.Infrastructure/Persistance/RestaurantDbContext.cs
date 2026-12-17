@@ -8,15 +8,12 @@ using System.Threading.Tasks;
 
 namespace Restaurant_System.Infrastructure.Persistance
 {
-    internal class RestaurantDbContext : DbContext
+    internal class RestaurantDbContext(DbContextOptions<RestaurantDbContext> options) : DbContext(options)
     {
         public DbSet<Restaurant> Restaurants { get; set; }
         public DbSet<Dish> Dishes { get; set; }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("server=.;Database=Restaurant_System;Trusted_Connection=true;TrustServerCertificate=true");
-        }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
