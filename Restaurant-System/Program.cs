@@ -1,5 +1,6 @@
 
 using Restaurant_System.TestServices;
+using Restaurant_System.Infrastructure.Extensions;
 
 namespace Restaurant_System
 {
@@ -16,6 +17,8 @@ namespace Restaurant_System
             builder.Services.AddOpenApi();
 
             builder.Services.AddScoped<IWeatherForecastService , WeatherForecastService>();
+
+            builder.Services.AddInfraStructrueServices();
 
             var app = builder.Build();
 

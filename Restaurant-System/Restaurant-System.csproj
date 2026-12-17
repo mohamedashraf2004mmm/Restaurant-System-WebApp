@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Restaurant-System.Application\Restaurant-System.Application.csproj" />
+    <ProjectReference Include="..\Restaurant-System.Infrastructure\Restaurant-System.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
