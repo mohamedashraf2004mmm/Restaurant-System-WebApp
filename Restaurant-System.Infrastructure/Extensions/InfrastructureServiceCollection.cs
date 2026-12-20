@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Restaurant_System.Infrastructure.Persistance;
+using Restaurant_System.Infrastructure.Seeders;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,6 +20,7 @@ namespace Restaurant_System.Infrastructure.Extensions
             {
                 opt.UseSqlServer(connectionString);
             });
+            services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
         }
     }
 }

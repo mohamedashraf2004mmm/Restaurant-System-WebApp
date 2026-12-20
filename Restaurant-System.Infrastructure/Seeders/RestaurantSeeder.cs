@@ -8,9 +8,9 @@ using System.Threading.Tasks;
 
 namespace Restaurant_System.Infrastructure.Seeders
 {
-    internal class RestaurantSeeder(RestaurantDbContext dbContext)
+    internal class RestaurantSeeder(RestaurantDbContext dbContext) : IRestaurantSeeder
     {
-       public async Task SeedDataAsync()
+        public async Task SeedDataAsync()
         {
             if (await dbContext.Database.CanConnectAsync())
             {
