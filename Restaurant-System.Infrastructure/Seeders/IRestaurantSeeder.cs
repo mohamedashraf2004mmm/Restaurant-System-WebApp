@@ -1,7 +1,7 @@
 ﻿
 namespace Restaurant_System.Infrastructure.Seeders
 {
-    internal interface IRestaurantSeeder
+    public interface IRestaurantSeeder
     {
         Task SeedDataAsync();
     }
