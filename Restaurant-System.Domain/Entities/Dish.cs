@@ -14,5 +14,6 @@ namespace Restaurant_System.Domain.Entities
         public decimal Price { get; set; }
 
         public int RestaurantId { get; set; }
+        public int? Calories { get; set; }
     }
 }

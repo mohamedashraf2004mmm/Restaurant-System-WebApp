@@ -1,7 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Restaurant_System.Domain.Contracts;
 using Restaurant_System.Infrastructure.Persistance;
+using Restaurant_System.Infrastructure.Repositories;
 using Restaurant_System.Infrastructure.Seeders;
 using System;
 using System.Collections.Generic;
@@ -21,6 +23,7 @@ namespace Restaurant_System.Infrastructure.Extensions
                 opt.UseSqlServer(connectionString);
             });
             services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
+            services.AddScoped<IRestaurantRepository, RestaurantRepository>();
         }
     }
 }
