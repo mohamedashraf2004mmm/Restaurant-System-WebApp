@@ -28,5 +28,16 @@ namespace Restaurant_System.Application.Services
             var restaurants = await _restaurantRepository.GetAllAsync();
             return restaurants;
         }
+
+        public Task<Restaurant?> GetRestaurantAsync(int id)
+        {
+            _logger.LogInformation($"Getting restaurant {id}");
+            var restaurant = _restaurantRepository.GetRestaurantByIdAsync(id);
+            if(restaurant == null)
+            {
+                return null;
+            }
+            else { return restaurant; }
+        }
     }
 }

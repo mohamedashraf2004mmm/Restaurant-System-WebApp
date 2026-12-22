@@ -21,5 +21,13 @@ namespace Restaurant_System.Controllers
             var restaurants = await _restaurantsService.GetAllRestaurantsAsync();
             return Ok(restaurants);
         }
+        [HttpGet("{id}")]
+        public async Task<IActionResult>GetRestaurant(int id)
+        {
+            var restauant = await _restaurantsService.GetRestaurantAsync(id);
+            if (restauant != null) return Ok(restauant);
+            else return NotFound();
+
+        }
     }
 }

@@ -10,5 +10,6 @@ namespace Restaurant_System.Application.Interfaces
     public interface IRestaurantsService
     {
         public Task<IEnumerable<Restaurant>> GetAllRestaurantsAsync();
+        public Task<Restaurant?> GetRestaurantAsync(int id);
     }
 }

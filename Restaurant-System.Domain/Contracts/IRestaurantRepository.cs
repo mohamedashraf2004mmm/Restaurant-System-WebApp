@@ -10,5 +10,6 @@ namespace Restaurant_System.Domain.Contracts
     public interface IRestaurantRepository
     {
         Task<IEnumerable<Restaurant>> GetAllAsync();
+        Task<Restaurant> GetRestaurantByIdAsync(int id);
     }
 }

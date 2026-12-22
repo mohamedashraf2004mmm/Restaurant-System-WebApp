@@ -23,5 +23,11 @@ namespace Restaurant_System.Infrastructure.Repositories
             var restaurants = await _dbContext.Restaurants.ToListAsync();
             return restaurants;
         }
+
+        public async Task<Restaurant?> GetRestaurantByIdAsync(int id)
+        {
+            var restaurant = await _dbContext.Set<Restaurant>().FindAsync(id);
+            return restaurant;
+        }
     }
 }
