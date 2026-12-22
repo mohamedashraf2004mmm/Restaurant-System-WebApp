@@ -1,4 +1,5 @@
-﻿using Restaurant_System.Domain.Entities;
+﻿using Restaurant_System.Application.DTOs;
+using Restaurant_System.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace Restaurant_System.Application.Interfaces
 {
     public interface IRestaurantsService
     {
-        public Task<IEnumerable<Restaurant>> GetAllRestaurantsAsync();
-        public Task<Restaurant?> GetRestaurantAsync(int id);
+        public Task<IEnumerable<RestaurantDto>> GetAllRestaurantsAsync();
+        public Task<RestaurantDto?> GetRestaurantAsync(int id);
     }
 }

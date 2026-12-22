@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Restaurant_System.Application.DTOs;
 using Restaurant_System.Application.Interfaces;
 using Restaurant_System.Domain.Contracts;
 using Restaurant_System.Domain.Entities;
@@ -22,22 +23,47 @@ namespace Restaurant_System.Application.Services
             _restaurantRepository = restaurantRepository;
             _logger = logger;
         }
-        public async Task<IEnumerable<Restaurant>> GetAllRestaurantsAsync()
+        public async Task<IEnumerable<RestaurantDto>> GetAllRestaurantsAsync()
         {
             _logger.LogInformation("Getting all restaurants");
             var restaurants = await _restaurantRepository.GetAllAsync();
-            return restaurants;
+
+            var restaurantsDto = restaurants.Select(r => new RestaurantDto()
+            {
+                Category = r.Category,
+                Description = r.Description,
+                Id = r.Id,
+                Name = r.Name,
+                Street = r.Address?.Street,
+                City = r.Address?.City,
+                PostalCode = r.Address?.PostalCode,
+                HasDelivery = r.HasDelivery
+            });
+            return restaurantsDto;
         }
 
-        public Task<Restaurant?> GetRestaurantAsync(int id)
+        public async Task<RestaurantDto?> GetRestaurantAsync(int id)
         {
             _logger.LogInformation($"Getting restaurant {id}");
-            var restaurant = _restaurantRepository.GetRestaurantByIdAsync(id);
+            var restaurant = await _restaurantRepository.GetRestaurantByIdAsync(id);
             if(restaurant == null)
             {
                 return null;
             }
-            else { return restaurant; }
+            else {
+                var restaurantDto = new RestaurantDto()
+                {
+                    Category = restaurant.Category,
+                    Description = restaurant.Description,
+                    Name = restaurant.Name,
+                    Id = restaurant.Id,
+                    Street = restaurant.Address?.Street,
+                    City = restaurant.Address?.City,
+                    PostalCode = restaurant.Address?.PostalCode,
+                    HasDelivery = restaurant.HasDelivery
+                };
+                return restaurantDto;
+            }
         }
     }
 }
