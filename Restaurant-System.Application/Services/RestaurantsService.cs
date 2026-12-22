@@ -37,7 +37,14 @@ namespace Restaurant_System.Application.Services
                 Street = r.Address?.Street,
                 City = r.Address?.City,
                 PostalCode = r.Address?.PostalCode,
-                HasDelivery = r.HasDelivery
+                HasDelivery = r.HasDelivery,
+                Dishes = r.Dishes.Select(d => new DishDto()
+                {
+                    Calories = d.Calories,
+                    Price = d.Price,
+                    Id = d.Id,
+                    Name = d.Name
+                }).ToList()
             });
             return restaurantsDto;
         }
@@ -60,7 +67,14 @@ namespace Restaurant_System.Application.Services
                     Street = restaurant.Address?.Street,
                     City = restaurant.Address?.City,
                     PostalCode = restaurant.Address?.PostalCode,
-                    HasDelivery = restaurant.HasDelivery
+                    HasDelivery = restaurant.HasDelivery,
+                    Dishes = restaurant.Dishes.Select(d => new DishDto()
+                    {
+                        Calories = d.Calories,
+                        Price = d.Price,
+                        Id = d.Id,
+                        Name = d.Name
+                    }).ToList()
                 };
                 return restaurantDto;
             }
