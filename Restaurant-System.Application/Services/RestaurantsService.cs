@@ -43,7 +43,7 @@ namespace Restaurant_System.Application.Services
                     Calories = d.Calories,
                     Price = d.Price,
                     Id = d.Id,
-                    Name = d.Name
+                    Name = d.Name,
                 }).ToList()
             });
             return restaurantsDto;
