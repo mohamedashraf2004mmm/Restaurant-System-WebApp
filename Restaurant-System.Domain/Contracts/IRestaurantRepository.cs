@@ -11,5 +11,6 @@ namespace Restaurant_System.Domain.Contracts
     {
         Task<IEnumerable<Restaurant>> GetAllAsync();
         Task<Restaurant> GetRestaurantByIdAsync(int id);
+        Task<int> CreateRestaurantAsync(Restaurant restaurantEntity);
     }
 }

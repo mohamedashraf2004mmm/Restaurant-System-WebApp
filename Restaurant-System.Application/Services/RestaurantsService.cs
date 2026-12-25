@@ -27,6 +27,15 @@ namespace Restaurant_System.Application.Services
             _logger = logger;
             _mapper = mapper;
         }
+
+        public Task<int> CreateRestaurantAsync(CreateRestaurantDto restaurantDto)
+        {
+            _logger.LogInformation("Creating new restaurant ....");
+            var restaurant = _mapper.Map<Restaurant>(restaurantDto);
+
+            return _restaurantRepository.CreateRestaurantAsync(restaurant);
+        }
+
         public async Task<IEnumerable<RestaurantDto>> GetAllRestaurantsAsync()
         {
             _logger.LogInformation("Getting all restaurants");

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Restaurant_System.Application.DTOs;
 using Restaurant_System.Application.Interfaces;
 using System.Threading.Tasks;
 
@@ -28,6 +29,12 @@ namespace Restaurant_System.Controllers
             if (restauant != null) return Ok(restauant);
             else return NotFound();
 
+        }
+        [HttpPost]
+        public async Task<IActionResult> CreateRestaurant([FromBody]CreateRestaurantDto restaurantDto)
+        {
+            var id = await _restaurantsService.CreateRestaurantAsync(restaurantDto);
+            return CreatedAtAction(nameof(GetRestaurant), new { id }, null);
         }
     }
 }

@@ -18,6 +18,14 @@ namespace Restaurant_System.Infrastructure.Repositories
         {
             _dbContext = dbContext;
         }
+
+        public async Task<int> CreateRestaurantAsync(Restaurant restaurantEntity)
+        {
+            _dbContext.Restaurants.Add(restaurantEntity);
+            await _dbContext.SaveChangesAsync();
+            return restaurantEntity.Id;
+        }
+
         public async Task<IEnumerable<Restaurant>> GetAllAsync()
         {
             var restaurants = await _dbContext.Restaurants.Include(r => r.Dishes).ToListAsync();
