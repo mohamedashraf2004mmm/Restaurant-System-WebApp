@@ -14,6 +14,7 @@ namespace Restaurant_System.Application.Extensions
         public static void AddApplicationServices(this IServiceCollection services)
         {
             services.AddScoped<IRestaurantsService, RestaurantsService>();
+            services.AddAutoMapper(typeof(ApplicationServicesExtensions).Assembly);
         }
     }
 }
