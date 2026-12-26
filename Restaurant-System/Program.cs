@@ -4,6 +4,7 @@ using Restaurant_System.Infrastructure.Extensions;
 using Restaurant_System.Infrastructure.Seeders;
 using System.Threading.Tasks;
 using Restaurant_System.Application.Extensions;
+using FluentValidation.AspNetCore;
 
 namespace Restaurant_System
 {
@@ -15,7 +16,7 @@ namespace Restaurant_System
 
             // Add services to the container.
 
-            builder.Services.AddControllers();
+            builder.Services.AddControllers().AddFluentValidation();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 

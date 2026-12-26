@@ -23,6 +23,7 @@ namespace Restaurant_System.Application.Extensions
             services.AddMediatR(typeof(ApplicationServicesExtensions).Assembly);
             services.AddAutoMapper(appAssembly);
             services.AddValidatorsFromAssembly(appAssembly);
+            
         }
     }
 }
