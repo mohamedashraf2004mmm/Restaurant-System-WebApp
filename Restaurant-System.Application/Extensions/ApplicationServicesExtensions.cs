@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
 using Restaurant_System.Application.Interfaces;
 using Restaurant_System.Application.Services;
 using System;
@@ -13,8 +14,11 @@ namespace Restaurant_System.Application.Extensions
     {
         public static void AddApplicationServices(this IServiceCollection services)
         {
+            var appAssembly = typeof(ApplicationServicesExtensions).Assembly;
+
             services.AddScoped<IRestaurantsService, RestaurantsService>();
-            services.AddAutoMapper(typeof(ApplicationServicesExtensions).Assembly);
+            services.AddAutoMapper(appAssembly);
+            services.AddValidatorsFromAssembly(appAssembly);
         }
     }
 }
