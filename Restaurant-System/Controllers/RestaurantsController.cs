@@ -1,7 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Restaurant_System.Application.Commands.CreateRestaurant;
+using Restaurant_System.Application.Commands.DeleteRestaurant;
 using Restaurant_System.Application.DTOs;
 using Restaurant_System.Application.Queries.GetAllRestaurants;
 using Restaurant_System.Application.Queries.GetRestaurantById;
@@ -39,6 +41,13 @@ namespace Restaurant_System.Controllers
         {
             var id = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetRestaurant), new { id }, null);
+        }
+        [HttpPost("{id}")]
+        public async Task<IActionResult> DeleteRestaurant([FromRoute]int id)
+        {
+            var isDeleted = await _mediator.Send(new DeleteRestaurantCommand(id));
+            if (isDeleted) return NoContent();
+            else return NotFound();
         }
     }
 }

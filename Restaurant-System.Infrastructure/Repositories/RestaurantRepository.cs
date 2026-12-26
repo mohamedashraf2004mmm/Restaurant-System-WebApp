@@ -26,6 +26,12 @@ namespace Restaurant_System.Infrastructure.Repositories
             return restaurantEntity.Id;
         }
 
+        public async Task DeleteRestaurantAsync(Restaurant restaurantEntity)
+        {
+            _dbContext.Remove(restaurantEntity);
+            await _dbContext.SaveChangesAsync();
+        }
+
         public async Task<IEnumerable<Restaurant>> GetAllAsync()
         {
             var restaurants = await _dbContext.Restaurants.Include(r => r.Dishes).ToListAsync();
