@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using Restaurant_System.Application.Commands.CreateRestaurant;
 using Restaurant_System.Application.DTOs;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Restaurant_System.Application.Validations
 {
-    public class CreateRestaurantDtoValidator : AbstractValidator<CreateRestaurantDto>
+    public class CreateRestaurantDtoValidator : AbstractValidator<CreateRestaurantCommand>
     {
         public CreateRestaurantDtoValidator()
         {

@@ -1,7 +1,9 @@
 ﻿using FluentValidation;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-using Restaurant_System.Application.Interfaces;
-using Restaurant_System.Application.Services;
+using Restaurant_System.Application.Commands;
+using Restaurant_System.Application.Commands.CreateRestaurant;
+using Restaurant_System.Application.Validations;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +18,9 @@ namespace Restaurant_System.Application.Extensions
         {
             var appAssembly = typeof(ApplicationServicesExtensions).Assembly;
 
-            services.AddScoped<IRestaurantsService, RestaurantsService>();
+            // services.AddScoped<IRestaurantsService, RestaurantsService>();
+
+            services.AddMediatR(typeof(ApplicationServicesExtensions).Assembly);
             services.AddAutoMapper(appAssembly);
             services.AddValidatorsFromAssembly(appAssembly);
         }

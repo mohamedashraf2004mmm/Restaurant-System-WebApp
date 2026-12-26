@@ -1,8 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Restaurant_System.Application.Commands.CreateRestaurant;
 using Restaurant_System.Application.DTOs;
-using Restaurant_System.Application.Interfaces;
+using Restaurant_System.Application.Queries.GetAllRestaurants;
+using Restaurant_System.Application.Queries.GetRestaurantById;
 using System.Threading.Tasks;
+//using MediatR;
 
 namespace Restaurant_System.Controllers
 {
@@ -10,30 +14,30 @@ namespace Restaurant_System.Controllers
     [ApiController]
     public class RestaurantsController : ControllerBase
     {
-        private readonly IRestaurantsService _restaurantsService;
+        private readonly IMediator _mediator;
 
-        public RestaurantsController(IRestaurantsService restaurantsService)
+        public RestaurantsController(IMediator mediator)
         {
-            _restaurantsService = restaurantsService;
+            _mediator = mediator;
         }
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var restaurants = await _restaurantsService.GetAllRestaurantsAsync();
+            var restaurants = await _mediator.Send(new GetAllRestaurantsQuery());
             return Ok(restaurants);
         }
         [HttpGet("{id}")]
         public async Task<IActionResult>GetRestaurant(int id)
         {
-            var restauant = await _restaurantsService.GetRestaurantAsync(id);
-            if (restauant != null) return Ok(restauant);
+            var restaurant = await _mediator.Send(new GetRestaurantByIdQuery(id));
+            if (restaurant != null) return Ok(restaurant);
             else return NotFound();
 
         }
         [HttpPost]
-        public async Task<IActionResult> CreateRestaurant([FromBody]CreateRestaurantDto restaurantDto)
+        public async Task<IActionResult> CreateRestaurant([FromBody]CreateRestaurantCommand command)
         {
-            var id = await _restaurantsService.CreateRestaurantAsync(restaurantDto);
+            var id = await _mediator.Send(command);
             return CreatedAtAction(nameof(GetRestaurant), new { id }, null);
         }
     }
