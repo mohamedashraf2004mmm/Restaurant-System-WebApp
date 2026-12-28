@@ -22,7 +22,7 @@ namespace Restaurant_System.Application.Commands.DeleteRestaurant
         }
         public async Task<bool> Handle(DeleteRestaurantCommand request, CancellationToken cancellationToken)
         {
-            _logger.LogInformation($"Deleting restaurant #{request.Id}");
+            _logger.LogInformation("Deleting restaurant {Id}" , request.Id);
             var restaurnat = await _restaurantRepository.GetRestaurantByIdAsync(request.Id);
             if(restaurnat is null)
             {

@@ -27,7 +27,7 @@ namespace Restaurant_System.Application.Commands.CreateRestaurant
         }
         public Task<int> Handle(CreateRestaurantCommand request, CancellationToken cancellationToken)
         {
-            _logger.LogInformation("Creating new restaurant ....");
+            _logger.LogInformation("Creating new restaurant {@Restaurant}" , request);
             var restaurant = _mapper.Map<Restaurant>(request);
 
             return _restaurantRepository.CreateRestaurantAsync(restaurant);

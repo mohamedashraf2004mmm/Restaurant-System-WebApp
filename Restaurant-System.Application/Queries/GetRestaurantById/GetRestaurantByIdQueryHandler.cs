@@ -28,7 +28,7 @@ namespace Restaurant_System.Application.Queries.GetRestaurantById
 
         public async Task<RestaurantDto?> Handle(GetRestaurantByIdQuery request, CancellationToken cancellationToken)
         {
-            _logger.LogInformation($"Getting restaurant {request.Id}");
+            _logger.LogInformation("Getting restaurant {Id}" , request.Id);
             var restaurant = await _restaurantRepository.GetRestaurantByIdAsync(request.Id);
             if (restaurant == null)
             {
