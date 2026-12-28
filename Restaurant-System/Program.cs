@@ -5,6 +5,7 @@ using Restaurant_System.Infrastructure.Seeders;
 using System.Threading.Tasks;
 using Restaurant_System.Application.Extensions;
 using FluentValidation.AspNetCore;
+using Serilog;
 
 namespace Restaurant_System
 {
@@ -25,6 +26,10 @@ namespace Restaurant_System
             builder.Services.AddApplicationServices();
             builder.Services.AddInfraStructrueServices(builder.Configuration);
 
+            builder.Host.UseSerilog((context, configuration) =>
+            {
+                configuration.WriteTo.Console();
+            });
            
 
             var app = builder.Build();
