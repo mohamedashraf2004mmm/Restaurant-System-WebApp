@@ -28,7 +28,9 @@ namespace Restaurant_System
 
             builder.Host.UseSerilog((context, configuration) =>
             {
-                configuration.WriteTo.Console();
+                configuration
+                .MinimumLevel.Override("Microsoft" , Serilog.Events.LogEventLevel.Warning)
+                .WriteTo.Console();
             });
            
 
