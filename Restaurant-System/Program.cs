@@ -30,6 +30,7 @@ namespace Restaurant_System
             {
                 configuration
                 .MinimumLevel.Override("Microsoft" , Serilog.Events.LogEventLevel.Warning)
+                .MinimumLevel.Override("Microsoft.EntityFrameworkCore" , Serilog.Events.LogEventLevel.Information)
                 .WriteTo.Console();
             });
            
@@ -39,6 +40,9 @@ namespace Restaurant_System
             var scope = app.Services.CreateScope();
            var seeder = scope.ServiceProvider.GetRequiredService<IRestaurantSeeder>();
             await seeder.SeedDataAsync();
+
+
+            app.UseSerilogRequestLogging();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
