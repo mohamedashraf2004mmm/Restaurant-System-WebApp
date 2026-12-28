@@ -20,7 +20,7 @@ namespace Restaurant_System.Infrastructure.Extensions
             var connectionString = configuration.GetConnectionString("RestauranDbConnection");
             services.AddDbContext<RestaurantDbContext>(opt =>
             {
-                opt.UseSqlServer(connectionString);
+                opt.UseSqlServer(connectionString).EnableSensitiveDataLogging();
             });
             services.AddScoped<IRestaurantSeeder, RestaurantSeeder>();
             services.AddScoped<IRestaurantRepository, RestaurantRepository>();
